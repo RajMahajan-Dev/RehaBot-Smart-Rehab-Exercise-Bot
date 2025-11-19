@@ -1,0 +1,223 @@
+{
+  "routine": {
+    "days": [
+      {
+        "day": 1,
+        "blocks": [
+          {
+            "id": "day1-motivational",
+            "type": "motivational",
+            "title": "Starting Your Journey with Compassion",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Acknowledging Your Strength",
+                "duration": 5,
+                "voiceCue": "Take a moment to simply be. Acknowledge your presence and the strength it took to show up today. You are capable."
+              },
+              {
+                "title": "Setting Positive Intentions",
+                "duration": 5,
+                "voiceCue": "Gently set an intention for today – perhaps for peace, focus, or gentle movement. Let it guide you."
+              }
+            ]
+          },
+          {
+            "id": "day1-exercise",
+            "type": "exercise",
+            "title": "Gentle Foundation for Upper Body",
+            "durationMinutes": 20,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Arm Circles & Cat-Cow",
+                "duration": 5,
+                "voiceCue": "Begin with slow, controlled arm circles forward and backward, then transition to cat-cow stretches to mobilize your spine."
+              },
+              {
+                "title": "Scapular Retractions (Bodyweight)",
+                "duration": 5,
+                "voiceCue": "Stand tall, gently pull your shoulder blades down and back, imagining squeezing a pencil between them. Hold briefly and release. Focus on control."
+              },
+              {
+                "title": "Bird-Dog for Core Stability",
+                "duration": 5,
+                "voiceCue": "On hands and knees, slowly extend one arm and the opposite leg, keeping your core engaged and hips level. Alternate sides with control."
+              },
+              {
+                "title": "Gentle Wall Push-ups",
+                "duration": 5,
+                "voiceCue": "Lean against a wall, hands shoulder-width apart. Slowly lower your chest towards the wall, then push back up. Focus on smooth movement."
+              }
+            ]
+          },
+          {
+            "id": "day1-cognitive",
+            "type": "cognitive",
+            "title": "Mindful Breath & Reflection",
+            "durationMinutes": 15,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Guided Deep Breathing",
+                "duration": 7
+              },
+              {
+                "title": "Brief Self-Reflection",
+                "duration": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "blocks": [
+          {
+            "id": "day2-motivational",
+            "type": "motivational",
+            "title": "Cultivating Resilience and Self-Belief",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Embracing Challenges with Gentleness",
+                "duration": 5,
+                "voiceCue": "Remember that challenges are opportunities for growth. Approach them with patience and self-kindness."
+              },
+              {
+                "title": "Affirming Your Capabilities",
+                "duration": 5,
+                "voiceCue": "Repeat to yourself: 'I am capable. I am resilient. I am doing my best.' Feel the truth in these words."
+              }
+            ]
+          },
+          {
+            "id": "day2-exercise",
+            "type": "exercise",
+            "title": "Targeted Back & Grip Activation",
+            "durationMinutes": 20,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Thoracic Rotations",
+                "duration": 5,
+                "voiceCue": "Lie on your side with knees bent, arms extended forward. Slowly open your top arm to rotate your upper back, looking towards your hand. Alternate sides."
+              },
+              {
+                "title": "Resistance Band Pull-Aparts (or Bodyweight Rows)",
+                "duration": 7,
+                "voiceCue": "Hold a resistance band with outstretched arms, then pull it apart by squeezing your shoulder blades together. If no band, perform inverted rows using a sturdy table."
+              },
+              {
+                "title": "Plank for Core Strength",
+                "duration": 4,
+                "voiceCue": "Hold a forearm plank, keeping your body in a straight line from head to heels. Engage your core and breathe steadily."
+              },
+              {
+                "title": "Dead Hang (Modified)",
+                "duration": 4,
+                "voiceCue": "If possible, hang from a sturdy bar for short intervals, allowing your shoulders to decompress. If not, practice active hangs where you slightly lift your body using only your shoulder blades."
+              }
+            ]
+          },
+          {
+            "id": "day2-cognitive",
+            "type": "cognitive",
+            "title": "Gratitude & Acknowledging Small Wins",
+            "durationMinutes": 15,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Gratitude Journaling",
+                "duration": 8
+              },
+              {
+                "title": "Acknowledging Small Wins",
+                "duration": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "blocks": [
+          {
+            "id": "day3-motivational",
+            "type": "motivational",
+            "title": "Honoring Rest and Visualizing Progress",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "The Power of Rest",
+                "duration": 5,
+                "voiceCue": "Understand that rest is not passive; it's an active and crucial part of recovery and growth. Allow yourself to truly rest."
+              },
+              {
+                "title": "Visualizing Your Journey",
+                "duration": 5,
+                "voiceCue": "Close your eyes and visualize yourself moving through your day with ease and strength. See yourself achieving your goals."
+              }
+            ]
+          },
+          {
+            "id": "day3-exercise",
+            "type": "exercise",
+            "title": "Active Recovery & Full Body Mobility",
+            "durationMinutes": 15,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Full Body Gentle Stretching",
+                "duration": 7,
+                "voiceCue": "Perform gentle stretches for your neck, shoulders, chest, back, and legs. Hold each stretch for 20-30 seconds, breathing deeply."
+              },
+              {
+                "title": "Gentle Joint Rotations",
+                "duration": 8,
+                "voiceCue": "Slowly rotate your wrists, ankles, hips, and shoulders through their full range of motion. Focus on lubrication and ease of movement."
+              }
+            ]
+          },
+          {
+            "id": "day3-cognitive",
+            "type": "cognitive",
+            "title": "Deep Relaxation & Planning Ahead",
+            "durationMinutes": 20,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Progressive Muscle Relaxation",
+                "duration": 10
+              },
+              {
+                "title": "Setting a Small, Achievable Goal for Tomorrow",
+                "duration": 5
+              },
+              {
+                "title": "Positive Visualization for the Week Ahead",
+                "duration": 5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "name": "Mental Health Recovery Plan",
+    "createdAt": "2025-11-18T05:03:52.596Z"
+  }
+}

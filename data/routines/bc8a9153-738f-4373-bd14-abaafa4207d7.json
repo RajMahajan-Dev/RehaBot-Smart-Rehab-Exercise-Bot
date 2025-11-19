@@ -1,0 +1,250 @@
+{
+  "routine": {
+    "days": [
+      {
+        "day": 1,
+        "blocks": [
+          {
+            "id": "day1-motivational",
+            "type": "motivational",
+            "title": "Setting Your Healing Intention",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Welcome and Intention Setting",
+                "duration": 5,
+                "voiceCue": "Welcome to your recovery journey! Take a moment to set a positive intention for today's session. Focus on gentle healing."
+              },
+              {
+                "title": "Visualizing Your Goal",
+                "duration": 5,
+                "voiceCue": "Remember your goal: to return to pull-ups, stronger than before. Every gentle step brings you closer. See yourself achieving it."
+              }
+            ]
+          },
+          {
+            "id": "day1-exercise",
+            "type": "exercise",
+            "title": "Gentle Elbow and Forearm Engagement",
+            "durationMinutes": 25,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Gentle Wrist and Elbow Mobility",
+                "duration": 5,
+                "voiceCue": "Start with slow, controlled wrist circles, then gently flex and extend your elbows within a pain-free range. Listen to your body."
+              },
+              {
+                "title": "Forearm Isometrics",
+                "duration": 5,
+                "voiceCue": "Lightly press your affected palm against your other hand, holding for 10 seconds. Repeat 3 times, then switch arms. Feel the gentle engagement."
+              },
+              {
+                "title": "Bicep Isometrics",
+                "duration": 5,
+                "voiceCue": "Bend your affected elbow to 90 degrees. Gently press your fist upwards into your other hand, holding for 10 seconds. Repeat 3 times. Focus on activation without pain."
+              },
+              {
+                "title": "Light Grip Strengthening",
+                "duration": 5,
+                "voiceCue": "Gently squeeze a soft ball or rolled towel for 5 seconds, release slowly. Repeat 10 times per hand. Focus on control, not forceful squeezing."
+              },
+              {
+                "title": "Cool-down: Gentle Forearm Stretch",
+                "duration": 5,
+                "voiceCue": "Gently stretch your wrist and forearm, feeling a mild pull, not pain. Hold each stretch for 30 seconds per side. Breathe deeply."
+              }
+            ]
+          },
+          {
+            "id": "day1-cognitive",
+            "type": "cognitive",
+            "title": "Mindful Healing Visualization",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Guided Healing Visualization",
+                "duration": 5,
+                "voiceCue": "Close your eyes and visualize a warm, soothing light flowing into your elbow, promoting healing and strengthening the tissues."
+              },
+              {
+                "title": "Positive Self-Talk and Affirmations",
+                "duration": 5,
+                "voiceCue": "Repeat positive affirmations to yourself: 'My body is capable of healing. I am patient and persistent in my recovery. I am getting stronger.'"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "blocks": [
+          {
+            "id": "day2-motivational",
+            "type": "motivational",
+            "title": "Embracing Consistency and Progress",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Acknowledging Day 1's Effort",
+                "duration": 5,
+                "voiceCue": "Acknowledge the positive steps you took yesterday. Consistency is a powerful force in your healing journey."
+              },
+              {
+                "title": "Building Momentum",
+                "duration": 5,
+                "voiceCue": "Each session is building momentum. You are an active participant in your recovery, growing stronger with every dedicated moment."
+              }
+            ]
+          },
+          {
+            "id": "day2-exercise",
+            "type": "exercise",
+            "title": "Progressive Strength and Stability",
+            "durationMinutes": 25,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Shoulder Rolls and Arm Swings",
+                "duration": 5,
+                "voiceCue": "Begin with gentle shoulder rolls, forward and backward. Then, small, controlled arm swings to warm up the shoulder girdle."
+              },
+              {
+                "title": "Scapular Retractions",
+                "duration": 5,
+                "voiceCue": "Stand tall, gently squeeze your shoulder blades together as if holding a pencil. Hold for 3 seconds, release. Repeat 10 times. Keep elbows relaxed."
+              },
+              {
+                "title": "Light Supinated Bicep Curls",
+                "duration": 5,
+                "voiceCue": "Perform very light bicep curls, palms up. Focus on controlled movement, not heavy lifting. Use a light resistance band or no weight if needed."
+              },
+              {
+                "title": "Forearm Pronation/Supination with Light Weight",
+                "duration": 5,
+                "voiceCue": "Hold a light object (like an empty water bottle) with your elbow bent at 90 degrees. Slowly rotate your forearm up and down. Keep it gentle and controlled."
+              },
+              {
+                "title": "Cool-down: Gentle Triceps Stretch",
+                "duration": 5,
+                "voiceCue": "Gently stretch your triceps by bringing your hand behind your head and gently pressing down on the elbow. Feel a stretch, not pain. Hold for 30 seconds per side."
+              }
+            ]
+          },
+          {
+            "id": "day2-cognitive",
+            "type": "cognitive",
+            "title": "Body Awareness and Future Planning",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Mindful Body Scan",
+                "duration": 5,
+                "voiceCue": "Sit comfortably and perform a brief body scan, noticing any sensations around your elbow and throughout your body, without judgment."
+              },
+              {
+                "title": "Planning for Progression",
+                "duration": 5,
+                "voiceCue": "Mentally review today's exercises. What felt good? What sensations did you notice? Think about how you'll approach tomorrow's session."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "blocks": [
+          {
+            "id": "day3-motivational",
+            "type": "motivational",
+            "title": "Celebrating Dedication and Future Success",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Celebrating Your Progress",
+                "duration": 5,
+                "voiceCue": "You've successfully completed three days of dedicated recovery! Acknowledge your commitment and consistent effort."
+              },
+              {
+                "title": "Looking Ahead with Confidence",
+                "duration": 5,
+                "voiceCue": "This is a sustainable path to full recovery. Trust the process, continue your efforts, and celebrate the growing strength within you."
+              }
+            ]
+          },
+          {
+            "id": "day3-exercise",
+            "type": "exercise",
+            "title": "Functional Movement and Integrated Strength",
+            "durationMinutes": 25,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Full Body Gentle Movement",
+                "duration": 5,
+                "voiceCue": "Engage in light marching in place, gentle torso twists, and larger arm circles to prepare your whole body for movement."
+              },
+              {
+                "title": "Wall Slides",
+                "duration": 5,
+                "voiceCue": "Stand with your back against a wall, gently slide your arms up the wall, keeping your elbows close if comfortable. Focus on smooth shoulder blade movement."
+              },
+              {
+                "title": "Light Resistance Band Rows",
+                "duration": 5,
+                "voiceCue": "Anchor a light resistance band. Perform gentle rows, squeezing your shoulder blades together. Keep your elbow movement pain-free and controlled."
+              },
+              {
+                "title": "Negative Bicep Curls (very light/bodyweight)",
+                "duration": 5,
+                "voiceCue": "Use a very light weight or just your arm. Curl up with both arms (or assist), then slowly lower with the affected arm over 4-5 seconds. Focus on the controlled descent."
+              },
+              {
+                "title": "Cool-down: Full Body Gentle Stretching",
+                "duration": 5,
+                "voiceCue": "Spend time gently stretching major muscle groups including chest, back, and shoulders. Breathe deeply into each stretch."
+              }
+            ]
+          },
+          {
+            "id": "day3-cognitive",
+            "type": "cognitive",
+            "title": "Sustaining Wellness with Mindfulness",
+            "durationMinutes": 10,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Mindfulness and Presence",
+                "duration": 5,
+                "voiceCue": "Take a few deep, intentional breaths. Focus on the present moment and the sensations of strength and calm within your body."
+              },
+              {
+                "title": "Affirming Long-Term Health",
+                "duration": 5,
+                "voiceCue": "Affirm your dedication to long-term health and well-being: 'I am building strength and resilience every day. I am capable and committed to my recovery.'"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "name": "Elbow Pain Recovery Plan",
+    "createdAt": "2025-11-18T05:00:03.237Z"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "routine": {
+    "days": [
+      {
+        "day": 1,
+        "blocks": [
+          {
+            "id": "day1-motivational",
+            "type": "motivational",
+            "title": "Embracing the Journey",
+            "durationMinutes": 5,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Reflect on your 'why'",
+                "duration": 2,
+                "voiceCue": "Take a moment to remember why this recovery is important to you and your goal of pull-ups. Your strength is growing."
+              },
+              {
+                "title": "Set a daily intention",
+                "duration": 3,
+                "voiceCue": "Visualize a positive outcome for today's routine. Believe in your body's ability to heal and strengthen."
+              }
+            ]
+          },
+          {
+            "id": "day1-exercise",
+            "type": "exercise",
+            "title": "Gentle Elbow & Forearm Activation",
+            "durationMinutes": 20,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Wrist Circles & Finger Stretches",
+                "duration": 3,
+                "voiceCue": "Gently rotate your wrists in both directions, then spread and close your fingers. Focus on smooth, pain-free movement."
+              },
+              {
+                "title": "Elbow Flexion/Extension (Controlled)",
+                "duration": 5,
+                "voiceCue": "Slowly bend your elbow, bringing your hand towards your shoulder, then extend it back down. Keep it smooth and controlled, stopping if you feel pain."
+              },
+              {
+                "title": "Isometric Forearm Hold (Palm Up)",
+                "duration": 6,
+                "voiceCue": "Rest your forearm on a table, palm up. Gently try to lift your wrist against light resistance from your other hand. Hold for 5-10 seconds, then relax. Repeat slowly."
+              },
+              {
+                "title": "Isometric Forearm Hold (Palm Down)",
+                "duration": 6,
+                "voiceCue": "Now rest your forearm on a table, palm down. Gently try to lift your wrist against light resistance. Hold for 5-10 seconds, then relax. Repeat with care."
+              }
+            ]
+          },
+          {
+            "id": "day1-cognitive",
+            "type": "cognitive",
+            "title": "Pull-up Visualization",
+            "durationMinutes": 5,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Visualize success",
+                "duration": 2
+              },
+              {
+                "title": "Mental rehearsal",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "blocks": [
+          {
+            "id": "day2-motivational",
+            "type": "motivational",
+            "title": "Consistency Builds Strength",
+            "durationMinutes": 5,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Acknowledge progress",
+                "duration": 2,
+                "voiceCue": "Reflect on yesterday's efforts. Every small step is a vital part of your journey towards strength."
+              },
+              {
+                "title": "Commit to consistency",
+                "duration": 3,
+                "voiceCue": "Remind yourself that steady, consistent effort leads to lasting results. You're building resilience."
+              }
+            ]
+          },
+          {
+            "id": "day2-exercise",
+            "type": "exercise",
+            "title": "Progressive Forearm & Scapular Stability",
+            "durationMinutes": 20,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Full Arm Circles",
+                "duration": 3,
+                "voiceCue": "Perform gentle, small circles forward and backward, gradually increasing range. Focus on smooth shoulder mobility and warmth."
+              },
+              {
+                "title": "Wrist Curls (Light Resistance)",
+                "duration": 6,
+                "voiceCue": "Hold a very light weight, palm up. Slowly curl your wrist upwards, then lower with control. Aim for 2 sets of 10-12 reps."
+              },
+              {
+                "title": "Wrist Extensions (Light Resistance)",
+                "duration": 6,
+                "voiceCue": "Hold a very light weight, palm down. Slowly extend your wrist upwards, then lower with control. Aim for 2 sets of 10-12 reps."
+              },
+              {
+                "title": "Scapular Retractions (Prone or Standing)",
+                "duration": 5,
+                "voiceCue": "Gently squeeze your shoulder blades together and slightly down, holding for 2-3 seconds. Focus on engaging your upper back muscles without shrugging your shoulders."
+              }
+            ]
+          },
+          {
+            "id": "day2-cognitive",
+            "type": "cognitive",
+            "title": "Body Scan Awareness",
+            "durationMinutes": 5,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Mindful check-in",
+                "duration": 2
+              },
+              {
+                "title": "Focus on the elbow",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "blocks": [
+          {
+            "id": "day3-motivational",
+            "type": "motivational",
+            "title": "Looking Ahead with Confidence",
+            "durationMinutes": 5,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Celebrate small victories",
+                "duration": 2,
+                "voiceCue": "Think about what you've achieved this week. Every effort contributes to your recovery and strength."
+              },
+              {
+                "title": "Future self visualization",
+                "duration": 3,
+                "voiceCue": "Imagine yourself in the future, strong and capable, easily achieving your pull-up goal. This vision fuels your progress."
+              }
+            ]
+          },
+          {
+            "id": "day3-exercise",
+            "type": "exercise",
+            "title": "Foundational Pull-up Strength",
+            "durationMinutes": 20,
+            "difficulty": "medium",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Warm-up: Dynamic Arm Swings",
+                "duration": 3,
+                "voiceCue": "Perform gentle, controlled arm swings across your body and up-down. Prepare your shoulders and arms for activation."
+              },
+              {
+                "title": "Very Light Bicep Curls",
+                "duration": 6,
+                "voiceCue": "Use a very light weight or no weight, focusing on the muscle contraction. Perform 2 sets of 8-10 reps, prioritizing form and control over heavy lifting."
+              },
+              {
+                "title": "Resistance Band Pull-Aparts",
+                "duration": 6,
+                "voiceCue": "Hold a light resistance band with straight arms in front of you. Pull the band apart by squeezing your shoulder blades together. Focus on controlled movement. 2 sets of 10-12 reps."
+              },
+              {
+                "title": "Modified Dead Hang (Focus on Grip/Scapula)",
+                "duration": 5,
+                "voiceCue": "If pain-free, hang from a bar with your feet supported on the ground or a stool, taking only partial weight. Focus on engaging your grip and allowing your shoulders to decompress slightly. Hold for 10-15 seconds, 2-3 sets. Listen to your body and stop if any discomfort arises in your elbow."
+              }
+            ]
+          },
+          {
+            "id": "day3-cognitive",
+            "type": "cognitive",
+            "title": "Reflect and Plan",
+            "durationMinutes": 5,
+            "difficulty": "easy",
+            "progress": 0,
+            "steps": [
+              {
+                "title": "Journaling gratitude",
+                "duration": 2
+              },
+              {
+                "title": "Plan for next week",
+                "duration": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "metadata": {
+    "name": "Elbow Injury Recovery Plan",
+    "createdAt": "2025-11-18T05:10:25.117Z"
+  }
+}

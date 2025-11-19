@@ -42,5 +42,23 @@ task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
 
+[[workflows.workflow]]
+name = "stop"
+mode = "sequential"
+author = 49345832
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "kill 1"
+
+[[workflows.workflow]]
+name = "db clear"
+mode = "sequential"
+author = 49345832
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "replit database clear"
+
 [agent]
 integrations = ["javascript_gemini:1.0.0"]
