@@ -109,7 +109,7 @@ export function EditorModal({ isOpen, block, onClose, onSave }: EditorModalProps
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="title" className="text-secondary">
+                    <Label htmlFor="title" className="text-foreground/90">
                       Title
                     </Label>
                     <Input
@@ -123,7 +123,7 @@ export function EditorModal({ isOpen, block, onClose, onSave }: EditorModalProps
                     />
                   </div>
                   <div>
-                    <Label htmlFor="type" className="text-secondary">
+                    <Label htmlFor="type" className="text-foreground/90">
                       Type
                     </Label>
                     <Select
@@ -146,7 +146,7 @@ export function EditorModal({ isOpen, block, onClose, onSave }: EditorModalProps
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="duration" className="text-secondary">
+                    <Label htmlFor="duration" className="text-foreground/90">
                       Duration (minutes)
                     </Label>
                     <Input
@@ -164,7 +164,7 @@ export function EditorModal({ isOpen, block, onClose, onSave }: EditorModalProps
                     />
                   </div>
                   <div>
-                    <Label htmlFor="difficulty" className="text-secondary">
+                    <Label htmlFor="difficulty" className="text-foreground/90">
                       Difficulty
                     </Label>
                     <Select
@@ -187,7 +187,7 @@ export function EditorModal({ isOpen, block, onClose, onSave }: EditorModalProps
 
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <Label className="text-secondary">Steps</Label>
+                    <Label className="text-foreground/90">Steps</Label>
                     <Button
                       variant="outline"
                       size="sm"

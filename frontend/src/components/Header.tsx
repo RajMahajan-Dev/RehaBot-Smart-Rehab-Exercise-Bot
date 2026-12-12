@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function Header({ onLogout }: { onLogout?: () => void }) {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border/40 backdrop-blur-lg bg-background/80">
+    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border shadow-sm backdrop-blur-lg bg-background/85">
       <div className="container mx-auto h-full flex items-center justify-between px-6">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">

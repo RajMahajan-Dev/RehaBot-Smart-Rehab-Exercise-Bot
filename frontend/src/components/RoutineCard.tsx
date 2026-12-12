@@ -30,20 +30,20 @@ type RoutineCardProps = {
 const typeConfig = {
   motivational: {
     icon: Heart,
-    color: "text-accent",
-    bgColor: "bg-accent/10",
+    color: "text-violet-500 dark:text-violet-300",
+    bgColor: "bg-violet-500/15 dark:bg-violet-400/20",
     label: "Motivational",
   },
   exercise: {
     icon: Dumbbell,
-    color: "text-secondary",
-    bgColor: "bg-secondary/10",
+    color: "text-sky-600 dark:text-sky-300",
+    bgColor: "bg-sky-500/15 dark:bg-sky-400/20",
     label: "Exercise",
   },
   cognitive: {
     icon: Brain,
-    color: "text-primary",
-    bgColor: "bg-primary/10",
+    color: "text-teal-600 dark:text-teal-300",
+    bgColor: "bg-teal-500/15 dark:bg-teal-400/20",
     label: "Cognitive",
   },
 };
@@ -70,7 +70,7 @@ export function RoutineCard({ block, onEdit, onDelete, delay = 0, stepNumber }: 
       <Card
         className="p-6 h-full min-h-[320px] flex flex-col backdrop-blur-lg bg-card/80 border-card-border hover-elevate group relative overflow-visible"
         style={{
-          boxShadow: `0 8px 32px -8px hsl(var(--${block.type === 'motivational' ? 'accent' : block.type === 'exercise' ? 'secondary' : 'primary'}) / 0.3)`,
+          boxShadow: `0 14px 34px -12px hsl(222 45% 2% / 0.55), 0 6px 24px -8px hsl(var(--${block.type === 'motivational' ? 'accent' : block.type === 'exercise' ? 'chart-2' : 'primary'}) / 0.45)`,
         }}
       >
         <div className="flex items-start justify-between mb-4">

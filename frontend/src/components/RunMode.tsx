@@ -168,7 +168,7 @@ export function RunMode({ isOpen, block, onClose, onComplete, onNextBlock, nextB
                   </h3>
                   <div className="relative mx-auto mb-4 h-48 w-48">
                     <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90">
-                      <circle cx="100" cy="100" r="84" fill="none" strokeWidth="12" className="stroke-muted" />
+                      <circle cx="100" cy="100" r="84" fill="none" strokeWidth="12" className="stroke-secondary" />
                       <circle
                         cx="100" cy="100" r="84" fill="none" strokeWidth="12" strokeLinecap="round"
                         className="stroke-primary transition-all duration-1000"
@@ -192,7 +192,7 @@ export function RunMode({ isOpen, block, onClose, onComplete, onNextBlock, nextB
                     <motion.p
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="text-lg text-secondary italic"
+                      className="text-lg text-primary italic"
                       data-testid="text-voice-cue"
                     >
                       "{currentStepData.voiceCue}"

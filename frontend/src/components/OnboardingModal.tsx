@@ -164,7 +164,7 @@ export function OnboardingModal({
                   {step === 1 && (
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="injuryType" className="text-secondary">
+                        <Label htmlFor="injuryType" className="text-foreground/90">
                           What type of recovery are you pursuing?
                         </Label>
                         <Input
@@ -196,7 +196,7 @@ export function OnboardingModal({
                   {step === 2 && (
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="mobilityLevel" className="text-secondary">
+                        <Label htmlFor="mobilityLevel" className="text-foreground/90">
                           What's your current mobility level?
                         </Label>
                         <Select
@@ -235,7 +235,7 @@ export function OnboardingModal({
                   {step === 3 && (
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="dailyTime" className="text-secondary">
+                        <Label htmlFor="dailyTime" className="text-foreground/90">
                           How much time can you dedicate daily?
                         </Label>
                         <Select
@@ -275,7 +275,7 @@ export function OnboardingModal({
                   {step === 4 && (
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="intensity" className="text-secondary">
+                        <Label htmlFor="intensity" className="text-foreground/90">
                           What intensity level works for you?
                         </Label>
                         <Select
@@ -312,7 +312,7 @@ export function OnboardingModal({
                   {step === 5 && (
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="goals" className="text-secondary">
+                        <Label htmlFor="goals" className="text-foreground/90">
                           What are your recovery goals?
                         </Label>
                         <Textarea

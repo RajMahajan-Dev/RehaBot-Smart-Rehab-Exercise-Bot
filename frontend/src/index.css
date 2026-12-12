@@ -124,120 +124,91 @@
 }
 
 .dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  --button-outline: rgba(255,255,255, .24);
+  --badge-outline: rgba(255,255,255, .16);
 
-  --opaque-button-border-intensity: 9;  /* In terms of percentages */
+  --opaque-button-border-intensity: 9;
 
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --elevate-1: rgba(255,255,255, .07);
+  --elevate-2: rgba(255,255,255, .13);
 
-  --background: 0 0% 0%;
+  /* Deep slate, not pure black: cards and borders stay visible */
+  --background: 222 26% 9%;
+  --foreground: 210 22% 95%;
 
-  --foreground: 200 6.6667% 91.1765%;
+  --border: 218 20% 32%;
 
-  --border: 210 5.2632% 14.9020%;
+  --card: 222 23% 15%;
+  --card-foreground: 210 22% 95%;
+  --card-border: 218 22% 36%;
 
-  --card: 228 9.8039% 10%;
+  --sidebar: 222 23% 13%;
+  --sidebar-foreground: 210 22% 93%;
+  --sidebar-border: 218 20% 32%;
+  --sidebar-primary: 96 70% 62%;
+  --sidebar-primary-foreground: 222 30% 10%;
+  --sidebar-accent: 218 20% 24%;
+  --sidebar-accent-foreground: 210 22% 95%;
+  --sidebar-ring: 96 70% 62%;
 
-  --card-foreground: 0 0% 85.0980%;
+  --popover: 222 23% 16%;
+  --popover-foreground: 210 22% 95%;
+  --popover-border: 218 22% 38%;
 
-  --card-border: 220 30% 15%;
+  /* Same green brand as light mode, bright enough to read on dark */
+  --primary: 96 72% 63%;
+  --primary-foreground: 222 32% 9%;
 
-  --sidebar: 228 9.8039% 10%;
+  /* Raised surface for secondary buttons and progress tracks */
+  --secondary: 218 20% 25%;
+  --secondary-foreground: 210 22% 95%;
 
-  --sidebar-foreground: 0 0% 85.0980%;
+  --muted: 218 19% 21%;
+  --muted-foreground: 214 18% 76%;
 
-  --sidebar-border: 205.7143 15.7895% 26.0784%;
+  --accent: 262 65% 74%;
+  --accent-foreground: 250 30% 12%;
 
-  --sidebar-primary: 202.8169 89.1213% 53.1373%;
-
-  --sidebar-primary-foreground: 0 0% 100%;
-
-  --sidebar-accent: 205.7143 70% 7.8431%;
-
-  --sidebar-accent-foreground: 203.7736 87.6033% 52.5490%;
-
-  --sidebar-ring: 202.8169 89.1213% 53.1373%;
-
-  --popover: 0 0% 0%;
-
-  --popover-foreground: 200 6.6667% 91.1765%;
-
-  --popover-border: 220 30% 18%;
-
-  --primary: 203.7736 87.6033% 52.5490%;
-
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 195.0000 15.3846% 94.9020%;
-
-  --secondary-foreground: 210 25% 7.8431%;
-
-  --muted: 0 0% 9.4118%;
-
-  --muted-foreground: 210 3.3898% 46.2745%;
-
-  --accent: 205.7143 70% 7.8431%;
-
-  --accent-foreground: 203.7736 87.6033% 52.5490%;
-
-  --destructive: 356.3033 90.5579% 54.3137%;
-
+  --destructive: 356 85% 66%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 207.6923 27.6596% 18.4314%;
-  --ring: 202.8169 89.1213% 53.1373%;
+  --input: 218 20% 36%;
+  --ring: 96 72% 63%;
 
-  --chart-1: 203.8863 88.2845% 53.1373%;
-  --chart-2: 159.7826 100% 36.0784%;
-  --chart-3: 42.0290 92.8251% 56.2745%;
-  --chart-4: 147.1429 78.5047% 41.9608%;
-  --chart-5: 341.4894 75.2000% 50.9804%;
+  --chart-1: 96 72% 63%;
+  --chart-2: 199 85% 65%;
+  --chart-3: 42 95% 62%;
+  --chart-4: 262 65% 74%;
+  --chart-5: 341 80% 68%;
 
-  --font-sans: Open Sans, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-serif: 'Geist', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
   --radius: 1.3rem;
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  /* Real shadows so cards lift off the background */
+  --shadow-2xs: 0 1px 3px hsl(222 45% 2% / 0.50);
+  --shadow-xs: 0 2px 6px hsl(222 45% 2% / 0.50);
+  --shadow-sm: 0 3px 10px hsl(222 45% 2% / 0.55), 0 1px 3px hsl(222 45% 2% / 0.45);
+  --shadow: 0 6px 16px hsl(222 45% 2% / 0.55), 0 2px 6px hsl(222 45% 2% / 0.45);
+  --shadow-md: 0 10px 24px hsl(222 45% 2% / 0.60), 0 3px 8px hsl(222 45% 2% / 0.45);
+  --shadow-lg: 0 16px 36px hsl(222 45% 2% / 0.62), 0 4px 12px hsl(222 45% 2% / 0.48);
+  --shadow-xl: 0 22px 48px hsl(222 45% 2% / 0.65), 0 6px 16px hsl(222 45% 2% / 0.50);
+  --shadow-2xl: 0 28px 64px hsl(222 45% 2% / 0.70);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
-  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
-  
-  /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
   --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  /* Fallback for older browsers */
   --sidebar-accent-border: hsl(var(--sidebar-accent));
   --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  /* Fallback for older browsers */
   --primary-border: hsl(var(--primary));
   --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  /* Fallback for older browsers */
   --secondary-border: hsl(var(--secondary));
   --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  /* Fallback for older browsers */
   --muted-border: hsl(var(--muted));
   --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  /* Fallback for older browsers */
   --accent-border: hsl(var(--accent));
   --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-
-  /* Fallback for older browsers */
   --destructive-border: hsl(var(--destructive));
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
@@ -325,4 +296,16 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+}
+/* Dark mode readability polish */
+.dark body {
+  background-image: radial-gradient(1100px 520px at 50% -10%, hsl(96 60% 22% / 0.35), transparent 65%);
+  background-attachment: fixed;
+}
+.dark ::placeholder {
+  color: hsl(214 16% 68%);
+  opacity: 1;
+}
+.dark ::selection {
+  background: hsl(96 72% 63% / 0.40);
 }
