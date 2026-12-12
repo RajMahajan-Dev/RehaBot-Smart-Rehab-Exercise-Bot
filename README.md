@@ -1,408 +1,114 @@
-# RehaBot AI - Rehabilitation Assistant
+# RehaBot: AI for Recovery
 
-> AI-powered rehabilitation assistant that generates personalized recovery routines using Google Gemini API
+AI-powered rehabilitation assistant that generates a personalised 3-day recovery plan from your injury, mobility level, available time, intensity and goals, then guides you through it with a step-by-step timer and voice cues.
 
-## Live demo
+![RehaBot routines dashboard](docs/screenshot.svg)
 
-- **Website:** https://rehabot.rajmahajan.qzz.io/
+## Links
+
+| | |
+|---|---|
+| **Live demo** | https://rehabot.rajmahajan.qzz.io/ |
+| **GitHub** | https://github.com/RajMahajan-Dev/RehaBot-Smart-Rehab-Exercise-Bot |
+| **Health check** | https://rehabot.rajmahajan.qzz.io/api/health |
+
+## Try the demo
+
+Open the live demo and sign in with the public demo account shown on the login screen:
+
 - **Demo ID:** `demo@rehabot.app`
-- **Demo password:** `rehabot123`
+- **Password:** `rehabot123`
 
-The demo login is intentionally public for recruiters. A sample routine is shown after login; use **Generate New Routine** with your own inputs for a fresh AI-generated 3-day plan. Generated routines are general wellness guidance, not medical advice.
+A sample routine is loaded after login so the output is visible immediately. Click **Generate New Routine**, answer the five questions (demo answer chips like Knee, Shoulder and Walk without pain fill each field in one tap), and Gemini generates a fresh plan from your inputs.
 
-## Deployment (one free Vercel project)
+## What it does
 
-Only **one** Vercel deployment is needed. The `frontend/` folder is the Vercel project root: Vite serves the UI and `frontend/api/` contains serverless functions (`/api/generate`, `/api/health`, `/api/save`), so there is no separate backend deployment and no database is required for the demo. Routines persist in the browser via `localStorage`.
+- **AI routine generation:** Google Gemini (`gemini-2.5-flash`) creates exactly 3 days, each with a motivational, an exercise and a cognitive block, sized to your daily time budget. Input and AI output are both validated server-side before anything reaches the UI.
+- **Guided flow:** a numbered flow line (generate, start, follow the timer, mark complete, move to the next card, export) plus Step badges on every card, so the order is always obvious.
+- **Run mode:** circular ring timer per step, tappable step chips, previous/next step, restart step, spoken voice cues, mark complete, and a Next routine button that walks the whole plan.
+- **Routine management:** edit, delete and progress tracking on equal-size aligned cards, persisted in the browser.
+- **Import / export:** download routines as JSON or a formatted PDF, or import a JSON routine back in.
+- **Light and dark mode:** full theme support with readable contrast, visible borders and layered shadows in both.
 
-Set one environment variable in the Vercel project (Production):
+## How it works
 
-```env
-GEMINI_API_KEY=your_free_gemini_api_key
+One free Vercel deployment serves everything. The React app and the AI backend share the same domain, so there is no separate backend server and no database to maintain.
+
+```text
+Browser (React + Vite)
+   |
+   |  POST /api/generate  { injuryType, mobilityLevel, dailyTime, intensity, goals }
+   v
+Vercel serverless function (frontend/api/generate.js)
+   |  prompt + schema validation, GEMINI_API_KEY stays server-side
+   v
+Google Gemini API  ->  3-day routine JSON  ->  validated  ->  routine cards
 ```
 
-The key stays server-side; never prefix it with `VITE_` and never commit it. The older Express + MongoDB app in `backend/` is kept for reference and local development.
+Routines persist in `localStorage`. The older Express + MongoDB backend in `backend/` is kept in the repo as the original full-stack version.
 
-## 🎯 Overview
-
-RehaBot is a full-stack web application that helps users create personalized rehabilitation routines. It uses AI to generate tailored exercise, motivational, and cognitive activities based on user input such as injury type, mobility level, and goals.
-
-## 🏗️ Project Structure
-
-This project is separated into two independent applications:
-
-```
-RehaBotAI/
-├── backend/          # Node.js + Express + MongoDB backend
-│   ├── src/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── README.md
-│
-├── frontend/         # React + Vite frontend
-│   ├── src/
-│   ├── vercel.json
-│   ├── package.json
-│   └── README.md
-│
-└── README.md        # This file
-```
-
-## ✨ Features
-
-### Backend
-- RESTful API with Express.js
-- MongoDB Cloud database integration
-- Google Gemini AI for routine generation
-- Dockerized for Google Cloud Run deployment
-- Health check and monitoring endpoints
-- CORS-enabled for cross-origin requests
-
-### Frontend
-- Modern React 18 with TypeScript
-- Responsive design with Tailwind CSS
-- Interactive routine editor and runner
-- Progress tracking and voice cues
-- Export to PDF and JSON
-- Dark/Light theme support
-- Optimized for Vercel deployment
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Node.js 20+
-- MongoDB Atlas account
-- Google Gemini API key
-- Google Cloud account (for backend deployment)
-- Vercel account (for frontend deployment)
-
-### Backend Setup
-
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Edit .env with your configuration
-npm run dev
-```
-
-See [backend/README.md](backend/README.md) for detailed instructions.
-
-### Frontend Setup
-
-```bash
-cd frontend
-npm install
-cp .env.example .env
-# Edit .env with your backend URL
-npm run dev
-```
-
-See [frontend/README.md](frontend/README.md) for detailed instructions.
-
-## 🌐 Deployment
-
-### Backend → Google Cloud Run
-
-The backend is containerized with Docker and deployed to Google Cloud Run:
-
-```bash
-cd backend
-
-# Build and deploy
-gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/rehabot-backend
-gcloud run deploy rehabot-backend \
-  --image gcr.io/YOUR_PROJECT_ID/rehabot-backend \
-  --platform managed \
-  --region us-central1 \
-  --allow-unauthenticated
-```
-
-**Key Benefits:**
-- Auto-scaling (scales to zero when not in use)
-- Pay only for actual usage
-- Automatic HTTPS
-- Global availability
-- Container-based deployment
-
-### Frontend → Vercel
-
-The frontend is optimized for Vercel deployment:
-
-```bash
-cd frontend
-
-# Deploy via CLI
-vercel
-
-# Or connect GitHub repo to Vercel dashboard
-```
-
-**Key Benefits:**
-- Automatic deployments on git push
-- Global CDN
-- Instant cache invalidation
-- Preview deployments for PRs
-- Zero configuration
-
-## 🔧 Environment Variables
-
-### Backend (.env)
-```env
-PORT=8080
-NODE_ENV=production
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/rehabot
-GEMINI_API_KEY=your_gemini_api_key
-FRONTEND_URL=https://your-frontend.vercel.app
-```
-
-### Frontend (.env)
-```env
-VITE_API_URL=https://your-backend-url.run.app
-```
-
-## 📡 API Endpoints
+## API
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/health` | Health check |
-| POST | `/api/generate` | Generate AI routine |
-| POST | `/api/save` | Save routine to database |
-| GET | `/api/load/:id` | Load routine by ID |
-| GET | `/api/routines` | Get all routines |
-| DELETE | `/api/delete/:id` | Delete routine |
+|---|---|---|
+| `GET` | `/api/health` | Service status and whether AI is configured |
+| `POST` | `/api/generate` | Generate a 3-day routine from the five onboarding answers |
+| `POST` | `/api/save` | Validate and acknowledge a generated routine |
 
-## 🛠️ Technology Stack
+## Skills and tech used
 
-### Backend
-- **Runtime**: Node.js 20
-- **Framework**: Express.js
-- **Database**: MongoDB Atlas
-- **AI**: Google Gemini API
-- **Language**: TypeScript
-- **Container**: Docker
-- **Deployment**: Google Cloud Run
+| Area | Skills |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Radix UI, Framer Motion, TanStack Query, Wouter |
+| AI | Google Gemini API, prompt engineering, structured JSON output, response validation and normalisation |
+| Backend | Node.js, Vercel serverless functions, REST API design, Express (original backend) |
+| Data | Browser `localStorage` persistence, MongoDB + Mongoose (original backend), Zod schemas |
+| Browser APIs | Web Speech API for voice cues, jsPDF for PDF export, File API for JSON import/export |
+| Deployment | Vercel (single deployment, serverless + static), environment-variable secret management, GitHub |
+| UX | Demo login for recruiters, guided flow design, dark/light theming, responsive layout |
 
-### Frontend
-- **Framework**: React 18
-- **Build Tool**: Vite
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **UI Library**: Radix UI + shadcn/ui
-- **State**: TanStack Query
-- **Animation**: Framer Motion
-- **Deployment**: Vercel
+## Project structure
 
-## 📦 Database Schema
-
-```typescript
-{
-  routine: {
-    days: [
-      {
-        day: number,
-        blocks: [
-          {
-            id: string,
-            type: "motivational" | "exercise" | "cognitive",
-            title: string,
-            durationMinutes: number,
-            difficulty: "easy" | "medium" | "hard",
-            progress: number,
-            steps: [
-              {
-                title: string,
-                duration: number,
-                voiceCue?: string
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  metadata: {
-    name: string,
-    createdAt: Date,
-    updatedAt: Date
-  }
-}
+```text
+RehaBot-Smart-Rehab-Exercise-Bot/
+├── README.md
+├── docs/
+│   └── screenshot.svg            # Dashboard screenshot shown above
+├── frontend/                     # Live app, Vercel project root
+│   ├── api/
+│   │   ├── generate.js           # Gemini routine generation (serverless)
+│   │   ├── health.js             # Health + AI-configured check
+│   │   └── save.js               # Routine save acknowledgement
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── DemoLogin.tsx     # Public demo login gate
+│   │   │   ├── OnboardingModal.tsx  # 5-step input flow with demo chips
+│   │   │   ├── RoutineCard.tsx   # Aligned routine cards with Step badges
+│   │   │   ├── RunMode.tsx       # Ring timer, voice cues, next routine
+│   │   │   ├── EditorModal.tsx   # Edit a routine block
+│   │   │   ├── Header.tsx        # Title, theme switch, logout
+│   │   │   └── ui/               # shadcn/ui primitives
+│   │   ├── lib/
+│   │   │   ├── api.ts            # Same-origin /api endpoints
+│   │   │   └── sampleRoutine.ts  # Sample output shown on first login
+│   │   ├── pages/
+│   │   │   └── Home.tsx          # Dashboard, flow line, import/export
+│   │   ├── App.tsx               # Demo gate + routing
+│   │   └── index.css             # Light/dark theme tokens and shadows
+│   ├── vercel.json               # SPA rewrite that excludes /api
+│   └── package.json
+├── backend/                      # Original Express + MongoDB backend
+│   └── src/
+│       ├── routes/api.ts         # generate / save / load / routines
+│       ├── services/gemini.ts    # Original Gemini prompt and call
+│       ├── services/storage.ts   # MongoDB routine storage
+│       └── models/Routine.ts     # Mongoose routine schema
+├── client/ + server/ + shared/   # Original Replit version, kept for reference
+└── data/routines/                # Sample generated routines (JSON)
 ```
 
-## 🔐 Security Best Practices
+## Notes
 
-- ✅ Environment variables for sensitive data
-- ✅ CORS configuration for API access
-- ✅ MongoDB Atlas with network restrictions
-- ✅ Non-root Docker user
-- ✅ HTTPS-only in production
-- ✅ Input validation with Zod
-- ✅ Rate limiting (recommended to add)
-- ✅ API key rotation (recommended)
-
-## 📊 Monitoring
-
-### Backend (Cloud Run)
-```bash
-# View logs
-gcloud run logs tail rehabot-backend
-
-# Monitor metrics
-gcloud run services describe rehabot-backend
-```
-
-### Frontend (Vercel)
-- Built-in analytics dashboard
-- Real-time deployment logs
-- Performance metrics
-
-## 🧪 Testing
-
-### Backend
-```bash
-cd backend
-npm run check  # TypeScript type checking
-```
-
-### Frontend
-```bash
-cd frontend
-npm run check  # TypeScript type checking
-npm run build  # Production build test
-```
-
-## 🔄 CI/CD Pipeline
-
-### Recommended Setup
-
-1. **GitHub Actions** for automated testing
-2. **Cloud Build** for backend Docker builds
-3. **Vercel** automatic deployments for frontend
-
-Example workflow:
-- Push to `main` → Deploy to production
-- Push to `develop` → Deploy to staging
-- Open PR → Create preview deployment
-
-## 💰 Cost Estimation
-
-### Backend (Google Cloud Run)
-- **Free tier**: 2 million requests/month
-- **Pay-as-you-go**: $0.00002400 per request
-- **Memory**: $0.0000025 per GB-second
-- **Estimated**: $5-20/month for moderate traffic
-
-### Frontend (Vercel)
-- **Hobby tier**: Free for personal projects
-- **Pro tier**: $20/month for commercial use
-- **Bandwidth**: 100GB included
-
-### Database (MongoDB Atlas)
-- **Free tier**: M0 (512MB storage, shared)
-- **Paid tier**: Starts at $9/month (M10)
-
-### AI (Google Gemini)
-- **Free tier**: Available with limits
-- **Pay-as-you-go**: Check current pricing
-
-**Total estimated cost**: $0-50/month depending on usage
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**Backend not connecting to MongoDB**
-- Verify MongoDB URI format
-- Check network access in MongoDB Atlas
-- Ensure IP whitelist includes Cloud Run IPs
-
-**Frontend can't reach backend**
-- Verify `VITE_API_URL` is set correctly
-- Check CORS settings in backend
-- Ensure backend is deployed and running
-
-**Docker build fails**
-- Check Dockerfile syntax
-- Verify all dependencies in package.json
-- Review Cloud Build logs
-
-## 📝 Development Workflow
-
-1. **Clone repository**
-   ```bash
-   git clone https://github.com/yourusername/rehabotai.git
-   cd rehabotai
-   ```
-
-2. **Setup backend**
-   ```bash
-   cd backend
-   npm install
-   cp .env.example .env
-   # Configure .env
-   npm run dev
-   ```
-
-3. **Setup frontend** (new terminal)
-   ```bash
-   cd frontend
-   npm install
-   cp .env.example .env
-   # Configure .env
-   npm run dev
-   ```
-
-4. **Make changes and test**
-
-5. **Deploy**
-   ```bash
-   # Backend
-   cd backend
-   gcloud run deploy
-
-   # Frontend
-   cd frontend
-   vercel --prod
-   ```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-MIT License - see LICENSE file for details
-
-## 🙏 Acknowledgments
-
-- Google Gemini AI for intelligent routine generation
-- MongoDB Atlas for cloud database
-- Vercel for frontend hosting
-- Google Cloud Run for backend hosting
-- shadcn/ui for beautiful UI components
-
-## 📞 Support
-
-- 📧 Email: support@rehabot.com
-- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/rehabotai/issues)
-- 📚 Docs: See README files in backend/ and frontend/
-
-## 🗺️ Roadmap
-
-- [ ] Add user authentication
-- [ ] Implement routine sharing
-- [ ] Mobile app (React Native)
-- [ ] Video demonstrations for exercises
-- [ ] Progress analytics and insights
-- [ ] Multi-language support
-- [ ] Integration with wearables
-
----
-
-Made with ❤️ for recovery and rehabilitation
+- The demo login is intentionally public for recruiters; it is a demo gate, not account security.
+- The Gemini API key lives only in a server-side environment variable and is never exposed to the browser.
+- Generated routines are general wellness guidance, not medical advice.
