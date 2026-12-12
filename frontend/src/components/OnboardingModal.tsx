@@ -52,6 +52,8 @@ export function OnboardingModal({
 
   const handleSubmit = () => {
     onComplete(formData);
+    setStep(1);
+    setFormData({ injuryType: "", mobilityLevel: "", dailyTime: "", intensity: "", goals: "" });
     onClose();
   };
 

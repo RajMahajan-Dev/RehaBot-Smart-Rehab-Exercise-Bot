@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { API_ENDPOINTS } from "@/lib/api";
+import { sampleRoutineBlocks } from "@/lib/sampleRoutine";
 import jsPDF from "jspdf";
 
 type RoutineBlock = {
@@ -34,7 +35,7 @@ type OnboardingData = {
   goals: string;
 };
 
-export default function Home() {
+export default function Home({ onLogout }: { onLogout?: () => void }) {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [routineBlocks, setRoutineBlocks] = useState<RoutineBlock[]>([]);
   const [editingBlock, setEditingBlock] = useState<RoutineBlock | null>(null);
@@ -42,18 +43,28 @@ export default function Home() {
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
+  const [hasLoaded, setHasLoaded] = useState(false);
+
   useEffect(() => {
     const saved = localStorage.getItem("rehabot-routines");
     if (saved) {
-      setRoutineBlocks(JSON.parse(saved));
+      try {
+        setRoutineBlocks(JSON.parse(saved));
+      } catch {
+        setRoutineBlocks(sampleRoutineBlocks);
+      }
+    } else {
+      // First demo visit: show sample AI output right away.
+      setRoutineBlocks(sampleRoutineBlocks);
     }
+    setHasLoaded(true);
   }, []);
 
   useEffect(() => {
-    if (routineBlocks.length > 0) {
+    if (hasLoaded) {
       localStorage.setItem("rehabot-routines", JSON.stringify(routineBlocks));
     }
-  }, [routineBlocks]);
+  }, [routineBlocks, hasLoaded]);
 
   const handleOnboardingComplete = async (data: OnboardingData) => {
     setIsGenerating(true);
@@ -73,7 +84,7 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        const error = await response.json();
+        const error = await response.json().catch(() => ({}));
         throw new Error(error.error || "Failed to generate routine");
       }
 
@@ -281,7 +292,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background via-background to-card">
-      <Header />
+      <Header onLogout={onLogout} />
       
       <main className="container mx-auto px-6 pt-24 pb-12">
         {routineBlocks.length === 0 && !isGenerating ? (

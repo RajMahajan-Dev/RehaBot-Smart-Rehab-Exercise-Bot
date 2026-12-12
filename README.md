@@ -2,6 +2,26 @@
 
 > AI-powered rehabilitation assistant that generates personalized recovery routines using Google Gemini API
 
+## Live demo
+
+- **Website:** https://rehabot.rajmahajan.qzz.io/
+- **Demo ID:** `demo@rehabot.app`
+- **Demo password:** `rehabot123`
+
+The demo login is intentionally public for recruiters. A sample routine is shown after login; use **Generate New Routine** with your own inputs for a fresh AI-generated 3-day plan. Generated routines are general wellness guidance, not medical advice.
+
+## Deployment (one free Vercel project)
+
+Only **one** Vercel deployment is needed. The `frontend/` folder is the Vercel project root: Vite serves the UI and `frontend/api/` contains serverless functions (`/api/generate`, `/api/health`, `/api/save`), so there is no separate backend deployment and no database is required for the demo. Routines persist in the browser via `localStorage`.
+
+Set one environment variable in the Vercel project (Production):
+
+```env
+GEMINI_API_KEY=your_free_gemini_api_key
+```
+
+The key stays server-side; never prefix it with `VITE_` and never commit it. The older Express + MongoDB app in `backend/` is kept for reference and local development.
+
 ## 🎯 Overview
 
 RehaBot is a full-stack web application that helps users create personalized rehabilitation routines. It uses AI to generate tailored exercise, motivational, and cognitive activities based on user input such as injury type, mobility level, and goals.

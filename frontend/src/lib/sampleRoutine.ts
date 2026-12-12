@@ -1,0 +1,115 @@
+// Sample AI output shown on first demo login, so a recruiter sees real
+// routine cards immediately. Generating a new routine replaces it.
+export const sampleRoutineBlocks = [
+  {
+    id: "sample-day1-motivational",
+    type: "motivational" as const,
+    title: "Day 1: Setting Your Healing Intention",
+    durationMinutes: 5,
+    difficulty: "easy" as const,
+    progress: 0,
+    steps: [
+      { title: "Remember why you started", duration: 2, voiceCue: "Recovery is built one gentle day at a time." },
+      { title: "Visualize walking pain-free", duration: 3, voiceCue: "Picture yourself moving with confidence again." },
+    ],
+  },
+  {
+    id: "sample-day1-exercise",
+    type: "exercise" as const,
+    title: "Day 1: Gentle Knee Activation",
+    durationMinutes: 15,
+    difficulty: "easy" as const,
+    progress: 0,
+    steps: [
+      { title: "Quad sets, press knee down gently", duration: 5, voiceCue: "Tighten the thigh muscle, hold, then relax." },
+      { title: "Heel slides within comfort", duration: 5, voiceCue: "Slide slowly. Stop before any sharp pain." },
+      { title: "Ankle pumps for circulation", duration: 5, voiceCue: "Pump the ankle up and down at a steady pace." },
+    ],
+  },
+  {
+    id: "sample-day1-cognitive",
+    type: "cognitive" as const,
+    title: "Day 1: Recovery Journal",
+    durationMinutes: 10,
+    difficulty: "easy" as const,
+    progress: 0,
+    steps: [
+      { title: "Note today's pain level 1-10", duration: 5 },
+      { title: "Write one small win from today", duration: 5 },
+    ],
+  },
+  {
+    id: "sample-day2-motivational",
+    type: "motivational" as const,
+    title: "Day 2: Small Steps, Real Progress",
+    durationMinutes: 5,
+    difficulty: "easy" as const,
+    progress: 0,
+    steps: [
+      { title: "Read yesterday's small win", duration: 2, voiceCue: "Progress you can see is progress you can trust." },
+      { title: "Set today's intention", duration: 3, voiceCue: "One clear goal for today is enough." },
+    ],
+  },
+  {
+    id: "sample-day2-exercise",
+    type: "exercise" as const,
+    title: "Day 2: Strength and Mobility",
+    durationMinutes: 15,
+    difficulty: "medium" as const,
+    progress: 0,
+    steps: [
+      { title: "Straight leg raises, slow", duration: 5, voiceCue: "Lift only as high as feels comfortable." },
+      { title: "Seated knee extensions", duration: 5, voiceCue: "Straighten, hold two seconds, lower slowly." },
+      { title: "Supported mini squats", duration: 5, voiceCue: "Hold a chair. Small range, good form." },
+    ],
+  },
+  {
+    id: "sample-day2-cognitive",
+    type: "cognitive" as const,
+    title: "Day 2: Focus Training",
+    durationMinutes: 10,
+    difficulty: "medium" as const,
+    progress: 0,
+    steps: [
+      { title: "Count backwards from 100 by 7s", duration: 5 },
+      { title: "Name 10 words starting with R", duration: 5 },
+    ],
+  },
+  {
+    id: "sample-day3-motivational",
+    type: "motivational" as const,
+    title: "Day 3: Trust the Process",
+    durationMinutes: 5,
+    difficulty: "easy" as const,
+    progress: 0,
+    steps: [
+      { title: "Celebrate three days done", duration: 2, voiceCue: "You showed up three days in a row. That matters." },
+      { title: "Plan your next week", duration: 3, voiceCue: "Consistency beats intensity in recovery." },
+    ],
+  },
+  {
+    id: "sample-day3-exercise",
+    type: "exercise" as const,
+    title: "Day 3: Balance and Confidence",
+    durationMinutes: 15,
+    difficulty: "medium" as const,
+    progress: 0,
+    steps: [
+      { title: "Heel-to-toe standing, supported", duration: 5, voiceCue: "Keep one hand near support at all times." },
+      { title: "Step-ups on a low step", duration: 5, voiceCue: "Lead with the stronger leg going up." },
+      { title: "Gentle hamstring stretch", duration: 5, voiceCue: "Stretch to mild tension, never pain." },
+    ],
+  },
+  {
+    id: "sample-day3-cognitive",
+    type: "cognitive" as const,
+    title: "Day 3: Mindful Breathing",
+    durationMinutes: 10,
+    difficulty: "easy" as const,
+    progress: 0,
+    steps: [
+      { title: "Box breathing, 4-4-4-4", duration: 5 },
+      { title: "Body scan relaxation", duration: 5 },
+    ],
+  },
+];
