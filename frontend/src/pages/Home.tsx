@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Download, Upload, Sparkles, Play, FileText } from "lucide-react";
+import { Download, Upload, Sparkles, Play, FileText, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { OnboardingModal } from "@/components/OnboardingModal";
 import { RoutineCard } from "@/components/RoutineCard";
@@ -163,6 +163,14 @@ export default function Home({ onLogout }: { onLogout?: () => void }) {
   const handleRun = (block: RoutineBlock) => {
     setRunningBlock(block);
   };
+
+  const runningIndex = runningBlock
+    ? routineBlocks.findIndex((b) => b.id === runningBlock.id)
+    : -1;
+  const nextBlock =
+    runningIndex >= 0 && runningIndex < routineBlocks.length - 1
+      ? routineBlocks[runningIndex + 1]
+      : null;
 
   const handleComplete = (blockId: string) => {
     setRoutineBlocks(
@@ -344,6 +352,32 @@ export default function Home({ onLogout }: { onLogout?: () => void }) {
               </div>
             </div>
 
+
+            {/* Flow line: what to do, in order */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8" data-testid="flow-line">
+              {[
+                "Generate or pick Step 1",
+                "Start Routine",
+                "Follow the timer, step by step",
+                "Mark complete",
+                "Move to the next Step card",
+                "Export PDF / JSON",
+              ].map((label, i, arr) => (
+                <div key={label} className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-sm">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                      {i + 1}
+                    </span>
+                    <span className="whitespace-nowrap">{label}</span>
+                  </div>
+                  {i < arr.length - 1 && <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />}
+                </div>
+              ))}
+              <span className="flex items-center gap-1 text-sm text-muted-foreground shrink-0 ml-1">
+                <CheckCircle2 className="h-4 w-4" /> Done in order, Day 1 to Day 3
+              </span>
+            </div>
+
             {isGenerating && (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -357,17 +391,18 @@ export default function Home({ onLogout }: { onLogout?: () => void }) {
               </motion.div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 items-stretch">
               {routineBlocks.map((block, index) => (
-                <div key={block.id} className="relative">
+                <div key={block.id} className="flex flex-col h-full">
                   <RoutineCard
                     block={block}
                     onEdit={handleEdit}
                     onDelete={handleDelete}
                     delay={index * 0.1}
+                    stepNumber={index + 1}
                   />
                   <Button
-                    className="absolute -bottom-3 left-1/2 -translate-x-1/2 shadow-lg"
+                    className="mt-4 self-center shadow-lg"
                     size="sm"
                     onClick={() => handleRun(block)}
                     data-testid={`button-run-${block.id}`}
@@ -403,6 +438,8 @@ export default function Home({ onLogout }: { onLogout?: () => void }) {
           block={runningBlock}
           onClose={() => setRunningBlock(null)}
           onComplete={handleComplete}
+          onNextBlock={nextBlock ? () => setRunningBlock(nextBlock) : undefined}
+          nextBlockTitle={nextBlock?.title}
         />
       )}
     </div>

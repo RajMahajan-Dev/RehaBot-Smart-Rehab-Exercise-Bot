@@ -28,6 +28,38 @@ type OnboardingModalProps = {
   onComplete: (data: OnboardingData) => void;
 };
 
+
+function DemoChips({
+  options,
+  value,
+  onPick,
+}: {
+  options: Array<{ label: string; value: string }>;
+  value: string;
+  onPick: (value: string) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2 mt-3">
+      <span className="w-full text-xs text-muted-foreground">Try a demo answer:</span>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          onClick={() => onPick(option.value)}
+          className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+            value === option.value
+              ? "bg-primary text-primary-foreground border-primary"
+              : "border-border hover:bg-muted"
+          }`}
+          data-testid={`chip-${option.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function OnboardingModal({
   isOpen,
   onClose,
@@ -145,6 +177,18 @@ export function OnboardingModal({
                           className="mt-2"
                           data-testid="input-injury-type"
                         />
+                        <DemoChips
+                          value={formData.injuryType}
+                          onPick={(v) => setFormData({ ...formData, injuryType: v })}
+                          options={[
+                            { label: "Knee", value: "Knee surgery recovery" },
+                            { label: "Shoulder", value: "Shoulder injury" },
+                            { label: "Back pain", value: "Back pain" },
+                            { label: "Ankle sprain", value: "Ankle sprain" },
+                            { label: "Wrist fracture", value: "Wrist fracture recovery" },
+                            { label: "Posture", value: "Posture correction" },
+                          ]}
+                        />
                       </div>
                     </div>
                   )}
@@ -174,6 +218,16 @@ export function OnboardingModal({
                             <SelectItem value="excellent">Excellent - Fully mobile</SelectItem>
                           </SelectContent>
                         </Select>
+                        <DemoChips
+                          value={formData.mobilityLevel}
+                          onPick={(v) => setFormData({ ...formData, mobilityLevel: v })}
+                          options={[
+                            { label: "Limited", value: "limited" },
+                            { label: "Moderate", value: "moderate" },
+                            { label: "Good", value: "good" },
+                            { label: "Excellent", value: "excellent" },
+                          ]}
+                        />
                       </div>
                     </div>
                   )}
@@ -204,6 +258,16 @@ export function OnboardingModal({
                             <SelectItem value="90">1.5 hours</SelectItem>
                           </SelectContent>
                         </Select>
+                        <DemoChips
+                          value={formData.dailyTime}
+                          onPick={(v) => setFormData({ ...formData, dailyTime: v })}
+                          options={[
+                            { label: "15 min", value: "15" },
+                            { label: "30 min", value: "30" },
+                            { label: "45 min", value: "45" },
+                            { label: "1 hour", value: "60" },
+                          ]}
+                        />
                       </div>
                     </div>
                   )}
@@ -232,6 +296,15 @@ export function OnboardingModal({
                             <SelectItem value="challenging">Challenging - Push yourself</SelectItem>
                           </SelectContent>
                         </Select>
+                        <DemoChips
+                          value={formData.intensity}
+                          onPick={(v) => setFormData({ ...formData, intensity: v })}
+                          options={[
+                            { label: "Gentle", value: "gentle" },
+                            { label: "Moderate", value: "moderate" },
+                            { label: "Challenging", value: "challenging" },
+                          ]}
+                        />
                       </div>
                     </div>
                   )}
@@ -251,6 +324,18 @@ export function OnboardingModal({
                           }
                           className="mt-2 min-h-[120px]"
                           data-testid="input-goals"
+                        />
+                        <DemoChips
+                          value={formData.goals}
+                          onPick={(v) => setFormData({ ...formData, goals: v })}
+                          options={[
+                            { label: "Walk without pain", value: "Walk without pain" },
+                            { label: "Climb stairs", value: "Climb stairs confidently" },
+                            { label: "Return to sports", value: "Return to sports safely" },
+                            { label: "Improve balance", value: "Improve balance and stability" },
+                            { label: "Reduce stiffness", value: "Reduce stiffness and improve flexibility" },
+                            { label: "Build strength", value: "Build strength gradually" },
+                          ]}
                         />
                       </div>
                     </div>

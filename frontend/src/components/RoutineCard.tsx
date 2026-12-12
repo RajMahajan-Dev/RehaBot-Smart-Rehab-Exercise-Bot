@@ -24,6 +24,7 @@ type RoutineCardProps = {
   onEdit: (block: RoutineBlock) => void;
   onDelete: (id: string) => void;
   delay?: number;
+  stepNumber?: number;
 };
 
 const typeConfig = {
@@ -53,7 +54,7 @@ const difficultyConfig = {
   hard: { label: "Hard", color: "bg-red-500/20 text-red-400" },
 };
 
-export function RoutineCard({ block, onEdit, onDelete, delay = 0 }: RoutineCardProps) {
+export function RoutineCard({ block, onEdit, onDelete, delay = 0, stepNumber }: RoutineCardProps) {
   const config = typeConfig[block.type];
   const Icon = config.icon;
   const diffConfig = difficultyConfig[block.difficulty];
@@ -64,9 +65,10 @@ export function RoutineCard({ block, onEdit, onDelete, delay = 0 }: RoutineCardP
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3, delay }}
+      className="h-full"
     >
       <Card
-        className="p-6 backdrop-blur-lg bg-card/80 border-card-border hover-elevate group relative overflow-visible"
+        className="p-6 h-full min-h-[320px] flex flex-col backdrop-blur-lg bg-card/80 border-card-border hover-elevate group relative overflow-visible"
         style={{
           boxShadow: `0 8px 32px -8px hsl(var(--${block.type === 'motivational' ? 'accent' : block.type === 'exercise' ? 'secondary' : 'primary'}) / 0.3)`,
         }}
@@ -77,10 +79,13 @@ export function RoutineCard({ block, onEdit, onDelete, delay = 0 }: RoutineCardP
               <Icon className={`h-5 w-5 ${config.color}`} />
             </div>
             <div>
-              <h3 className="font-semibold text-lg" data-testid={`text-block-title-${block.id}`}>
+              <h3 className="font-semibold text-lg leading-snug min-h-[56px]" data-testid={`text-block-title-${block.id}`}>
                 {block.title}
               </h3>
               <div className="flex items-center gap-2 mt-1">
+                {stepNumber && (
+                  <Badge className="bg-primary text-primary-foreground">Step {stepNumber}</Badge>
+                )}
                 <Badge variant="outline" className={diffConfig.color}>
                   {diffConfig.label}
                 </Badge>
@@ -111,7 +116,7 @@ export function RoutineCard({ block, onEdit, onDelete, delay = 0 }: RoutineCardP
           </div>
         </div>
 
-        <div className="space-y-3 mb-4">
+        <div className="space-y-3 mb-4 flex-1">
           {block.steps.slice(0, 3).map((step, idx) => (
             <div
               key={idx}
@@ -129,7 +134,7 @@ export function RoutineCard({ block, onEdit, onDelete, delay = 0 }: RoutineCardP
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 mt-auto">
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground flex items-center gap-1">
               <TrendingUp className="h-3 w-3" />
